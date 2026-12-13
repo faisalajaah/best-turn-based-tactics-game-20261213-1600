@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benteng Senja — Turn-Based Tactics</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0f172a; color: #e2e8f0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #game { display: block; width: 1280px; max-width: 100%; height: auto; margin: 0 auto; background: #0f172a; touch-action: none; }
+  .panel { max-width: 1280px; margin: 0 auto; padding: 16px 20px 32px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px 18px; }
+  .card h2 { margin: 0 0 10px; font-size: 17px; color: #f8fafc; }
+  .card p, .card li { font-size: 15px; line-height: 1.55; color: #cbd5e1; }
+  .card ul { margin: 0; padding-left: 18px; }
+  .card kbd { background: #0f172a; border: 1px solid #475569; border-radius: 4px; padding: 1px 6px; font-size: 13px; color: #f8fafc; }
+  .status-line { font-size: 15px; margin: 4px 0; }
+  .status-line b { color: #facc15; }
+  #st-log { list-style: none; padding: 0; margin: 8px 0 0; }
+  #st-log li { font-size: 14px; color: #94a3b8; padding: 2px 0; border-top: 1px solid #334155; }
+  .actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  button { cursor: pointer; background: #2563eb; color: #fff; border: none; border-radius: 8px; padding: 10px 16px; font-size: 15px; font-weight: 600; }
+  button.secondary { background: #334155; }
+  button:hover { filter: brightness(1.15); }
+  @media (max-width: 900px) { .panel { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="800" aria-label="Benteng Senja: papan tactics 10 kali 8"></canvas>
+<section class="panel" aria-label="Panel permainan">
+  <div class="card">
+    <h2>Cara Bermain</h2>
+    <ul>
+      <li>Klik unit biru untuk memilih — petak biru: gerak, petak merah: jangkauan serang.</li>
+      <li>Klik petak biru untuk bergerak, klik musuh untuk menyerang.</li>
+      <li><kbd>Spasi</kbd> akhiri giliran &nbsp; <kbd>Esc</kbd> batalkan pilihan</li>
+      <li><kbd>H</kbd> mode sembuh (Tabib) &nbsp; <kbd>1</kbd>–<kbd>5</kbd> pilih unit &nbsp; <kbd>Tab</kbd> ganti unit</li>
+      <li><kbd>Panah</kbd>/<kbd>WASD</kbd> gerakkan kursor, <kbd>Enter</kbd> pilih petak, <kbd>R</kbd> main lagi.</li>
+      <li>Tujuan: kalahkan semua bandit merah. Berdiri di Benteng (B) memulihkan HP tiap ronde.</li>
+    </ul>
+    <div class="actions">
+      <button id="btn-end" type="button">Akhiri Giliran (Spasi)</button>
+      <button id="btn-restart" class="secondary" type="button">Main Lagi (R)</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Status</h2>
+    <p class="status-line"><b id="st-round">Ronde 1</b> — <span id="st-phase">Giliranmu</span></p>
+    <p class="status-line">Aktif: <span id="st-active">—</span></p>
+    <p class="status-line">Terpilih: <span id="st-selected">—</span></p>
+    <ul id="st-log" aria-live="polite"></ul>
+  </div>
+  <div class="card">
+    <h2>Pasukan</h2>
+    <ul>
+      <li><b>Ksatria (K)</b> — pedang jarak dekat, HP 30, serang 9.</li>
+      <li><b>Pemanah (A)</b> — panah jarak 2–3, HP 18, serang 7.</li>
+      <li><b>Pendekar (P)</b> — gerak 4 petak, HP 24, serang 8.</li>
+      <li><b>Tabib (T)</b> — sembuhkan sekutu di samping (+8 HP).</li>
+      <li><b>Penombak (S)</b> — tombak jangkauan 2, HP 22, serang 8.</li>
+    </ul>
+    <p>Musuh: Bandit, Bandit Panah, Perampok, dan Dukun yang menyembuhkan sekutunya.</p>
+  </div>
+</section>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
